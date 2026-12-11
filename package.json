@@ -1,0 +1,40 @@
+{
+  "name": "dsh-exam-sentence-parser",
+  "version": "1.1.0",
+  "description": "考研长难句句法解析器：按结构化体系拆解 S/V/O/C/A、从句、非谓语与特殊结构，支持多解并列与着色。",
+  "main": "lib/index.js",
+  "type": "module",
+  "license": "MIT",
+  "author": "Yuan",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "skill",
+    "english",
+    "grammar",
+    "sentence-parser"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.0-rc.2+": "compatible",
+        "0.2.1-rc.2+": "compatible",
+        "0.2.2-rc.1+": "compatible",
+        "0.2.3-alpha.4+": "compatible"
+      }
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "skills/**",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ]
+}
