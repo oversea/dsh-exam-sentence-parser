@@ -2,18 +2,18 @@
 name: exam-sentence-parser
 display_name: 考研长难句句法解析器
 display_name_en: Exam Long Sentence Parser
-description: 按结构化句法体系拆解考研英语长难句，识别 S/V/O/C/A 成分、从句类型、非谓语与特殊结构，逐条给出判断依据；支持多解并列与成分配色。
-description_zh: 拆解考研英语长难句，标注句子成分与从句类型，给出可核查的判断依据，支持多解并列输出。
-description_en: Break down English exam long sentences into S/V/O/C/A, identify clause types and non-finites, with step-by-step evidence.
+description: 按结构化句法体系拆解考研英语长难句，优先输出英文原句与参考译文的对应成分配色和骨架速览，详细判断依据与逐分句分析按需输出；支持多解并列与不支持配色时的降级对照。
+description_zh: 拆解考研英语长难句，优先给出英文与译文对应着色的成分标注和骨架速览，详细句法分析按需输出。
+description_en: Break down English exam long sentences, leading with color-coded English and matching Chinese translation plus a skeleton summary; detailed analysis on demand.
 examples_zh:
-- "拆分这句长难句并标注主干：The evidence that animals have emotions is growing."
+- "拆分这句长难句并给出配色标注：The evidence that animals have emotions is growing."
+- "只给我配色和译文，不要详细分析：..."
 - "判断这个从句是定语从句还是同位语从句，并说明依据。"
-- "把句子成分按颜色高亮，输出可复制的着色例句。"
 examples_en:
-- "Parse this sentence and mark the core clause: The evidence that animals have emotions is growing."
+- "Parse this sentence with color-coded parts: The evidence that animals have emotions is growing."
+- "Show only the color-coded pairing and translation, no detailed analysis."
 - "Is this clause relative or appositive? Give evidence."
-- "Highlight sentence parts by color and output a copyable example."
-version: 1.1.0
+version: 1.2.0
 author: Yuan
 ---
 
@@ -29,7 +29,7 @@ author: Yuan
 - 用户要求判断某从句是定语从句、名词性从句、同位语从句还是状语从句。
 - 用户提到「是字检验」「座位法」「宾语后五步排除法」「名词化解码」「介词短语三看」等句法术语。
 - 用户要求按结构化句法体系解释句子。
-- 着色按宿主能力**默认输出**：只要能渲染（L0/L1/L2），分析末尾自动追加着色例句，无需用户显式提出；仅用户明确要求纯文本、或盲测判分时走 L3。
+- **配色标注为默认主输出且排在最前**：英文原句着色 + 参考译文按同一成分对应着色，无需用户显式提出；详细句法分析仅在用户要求时输出。仅用户明确要求纯文本、或盲测判分时走 L3。
 
 ## 分析流程
 
@@ -69,15 +69,23 @@ author: Yuan
 
 ### 6. 输出
 
-按 `assets/sentence_analysis_template.md` 组织结果。每个分句都要列出骨架代码（SVO/SVC/SVA/SVOO/SVOC 等），且骨架与文字判断必须自洽：文字说某成分是宾语，骨架就必须把它标进 O，不能写成 SVA/SVC，反之亦然；一句有多个分句时逐个列出骨架，不能只写其中一部分，转述语剥离后引语内的主句 SVO 也要单独给骨架，不能漏。
+按 `assets/sentence_analysis_template.md` 组织结果，遵循「**配色优先、英中对应、分析按需**」：
+
+**默认输出（每次都给，顺序固定）**：
+1. **原句**：英文原句一行。
+2. **成分配色标注（置顶主输出）**：英文原句着色 + 参考译文按**同一成分对应配色**着色，两句共用一份图例；级别按 `references/color_scheme.md` 第 5 节能力探测自动选择 L0/L1/L2/L3，不依赖用户显式着色指令。L0 用内联色块（片段用 `<mark style="background:#色值;color:#1a1a1a">`，片段内不放成分标签、只写原词，图例用色块 + 名称列在句下），L1 输出可复制 `<span style>` HTML，L2 用语义标记近似，L3 用英中同标签成分对齐表 + 同一图例；配色映射、译文着色契约与硬性约束见 `references/color_scheme.md`。
+3. **骨架速览**：一行给出主干骨架代码（SVO/SVC/SVA/SVOO/SVOC 等）；多分句逐个列出，转述语剥离后引语内主句也要单独给骨架，不能漏；体系明示多解时并列各解骨架。
+4. **参考译文（纯文本）**：一行干净译文，便于直接复制；着色译文与此处文字内容一致，只是多了一层成分配色。
+
+**详细句法分析（按需输出）**：仅当用户要求「详细分析／逐分句拆解／判断依据／为什么／讲句法／解释语法／核对骨架／用某术语推演」，或询问从句类型、语义歧义、译法取舍时，才在骨架速览之后追加以下完整分析：
 
 - 先给一句整体判断。
-- 再逐分句列原文切片与 S/V/O/C/A 标注。
+- 再逐分句列句中片段与 S/V/O/C/A 标注，每个分句都要列出骨架代码，且骨架与文字判断必须自洽：文字说某成分是宾语，骨架就必须把它标进 O，不能写成 SVA/SVC，反之亦然；一句有多个分句时逐个列出骨架，不能只写其中一部分。
 - 每个关键判断给出依据术语。
 - 单独列出非谓语、从句与特殊结构。
 - 有歧义时说明语境依据，不把多种可能说成唯一答案。**遇到体系明示两解／多解时（半助动词 + 不定式、of-属格主格／宾格、动词派生名词的 A of B、宾语后介词短语三看、词组动词整体作谓语 vs 动词＋介词宾语等），必须并列输出各解的骨架代码与各自判断依据，不得只写一种；语境偏向其中一解时，先并列全部解，再说明取舍理由。规则明文强制一解的（be 后主补、名词性从句不能作宾补、被动无宾语、`on the grounds that` 句外状从等）不属于两解，按强制一解输出。**
-- 最后给出参考译文或翻译提示。
-- 着色为**默认输出**：放在参考译文之后，前面原有六条输出格式完全不变；级别按 `references/color_scheme.md` 第 5 节能力探测自动选择 L0/L1/L2/L3，不依赖用户显式着色指令。L0 用内联色块（片段用 `<mark style="background:#色值;color:#1a1a1a">`，片段内不放成分标签、只写英文原词，图例用色块 + 名称列在句下），L1 输出可复制 `<span style>` HTML，L2 用语义标记近似，L3 用纯文本 `【成分: 原文片段】…` + 同一图例；配色映射与硬性契约见 `references/color_scheme.md`。用户明确要求纯文本、或盲测三字段判分协议，固定走 L3，不启用富文本。
+
+用户明确要求纯文本、或盲测三字段判分协议，固定走 L3，不启用富文本；盲测协议按其三字段要求输出，不套用本节默认四段。
 
 ## 资源使用
 
@@ -86,12 +94,12 @@ author: Yuan
 - `references/analysis_examples.md`：完整分析样例，模仿其粒度与表述方式。
 - `references/concept_notes/`：按主题整理的概念速查稿，用于追溯术语细节与示例。
 - `assets/sentence_analysis_template.md`：输出模板，直接复用其结构。
-- `references/translation_rules.md`：参考译文生成方法（第 6 步产出「参考译文／翻译提示」时按需加载）；只指导译文通顺，不改判成分、从句类型与骨架，不凌驾句法判据。
+- `references/translation_rules.md`：参考译文生成方法（产出参考译文与着色译文时按需加载）；只指导译文通顺，不改判成分、从句类型与骨架，不凌驾句法判据。
 - `references/color_scheme.md`：成分配色的唯一权威表与默认输出契约，每次分析都会用到；其余文件中的配色均为其引用或复制，改动配色须先改此文件。
 
 ## 边界与注意
 
 - 不以传统「简单句／并列句／复合句」作为主分类；以分句、成分和连接关系为核心。
 - 不机械套用规则；宾语后介词短语、属格、名词化常有语境决定的两解。
-- 用户只要译文时，简洁输出即可；用户要「分析」或「讲句法」时，必须给出判断依据。
+- 用户明确限定「只要译文／不要配色／不要分析」时从其要求，不强行套用默认四段；要求「分析」「讲句法」或问依据时，必须给出逐条判断依据与骨架。
 - 替代、省略、后移、强调、it 等专题只要求留下印象；遇到实例时以具体句子为准，不强行展开记忆性专题。

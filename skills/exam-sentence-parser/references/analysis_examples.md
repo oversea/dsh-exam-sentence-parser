@@ -2,9 +2,23 @@
 
 以下样例展示输出粒度。实际分析时按 `assets/sentence_analysis_template.md` 组织。
 
-## 例 1：是字检验
+## 例 1：是字检验（展示默认输出形态）
 
 **原句**：`I sent her a letter.`
+
+**成分配色标注（英文 + 对应译文，默认输出，按宿主能力自动降级）**：
+
+<span style="background-color:#FFF2B8">I</span> <span style="background-color:#FFB0B0">sent</span> <span style="background-color:#BFE3FF">her</span> <span style="background-color:#BFE3FF">a letter</span>.
+
+<span style="background-color:#FFF2B8">我</span><span style="background-color:#FFB0B0">寄了</span><span style="background-color:#BFE3FF">一封信</span><span style="background-color:#BFE3FF">给她</span>。
+
+**图例（两句共用）**：S 主语 #FFF2B8｜V 谓语 #FFB0B0｜O 宾语(含 IO/DO) #BFE3FF（英文 IO 在 DO 前，中文 DO 在 IO 前，按语义成分对应同色）
+
+**骨架速览**：SVOO
+
+**参考译文（纯文本）**：我寄了一封信给她。
+
+**详细句法分析（按需输出，用户要求拆解／依据时追加）**：
 
 **整体判断**：主谓宾宾（S + V + IO + DO），不是主谓宾补。
 
@@ -16,14 +30,6 @@
 | a letter | DO | 名词短语，名词性 | 直接宾语 |
 
 **判断依据**：在 her 与 a letter 之间加「是」→「她是一封信」不成立，排除宾补。间接宾语不能脱离直接宾语单独存在，此处直接宾语为 a letter。
-
-**参考译文**：我寄了一封信给她。
-
-**着色例句（默认输出，按宿主能力自动降级）**：
-
-<span style="background-color:#FFF2B8">I</span> <span style="background-color:#FFB0B0">sent</span> <span style="background-color:#BFE3FF">her</span> <span style="background-color:#BFE3FF">a letter</span>.
-
-**图例**：S 主语 #FFF2B8｜V 谓语 #FFB0B0｜IO/O（间接宾语）her #BFE3FF｜DO/O（直接宾语）a letter #BFE3FF（IO/DO 共用 O 底色，凭标签区分）
 
 ---
 
