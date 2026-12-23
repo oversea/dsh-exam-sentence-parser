@@ -97,13 +97,49 @@
 
 | 级别 | 宿主能力 | 输出形态 | 判定与示例 |
 |---|---|---|---|
-| L0 原生色块 | 对话内联可视化组件可用（如 WorkBuddy 内联组件） | 第 4 节卡片式 `<mark style>` 真实色块：标题 + 原句行 + 译文行 + 按句精简图例 + 分隔线下骨架速览与参考译文，片段内不写中文标签，从句虚线边框 | 默认首选，无需用户显式要求；这是完整形态 |
-| L1 可复制 HTML / 文件预览 | 能保存并打开 `.md`/`.html`，或 Markdown 预览保留 inline style（如 DSH + dsh-markdown-render-plus、浏览器、笔记库用 HTML） | 第 3 节可复制 `<span style>`／`<mark style>` 源码：英文 + 对应译文双行，图例保留 hex | 聊天区不支持 HTML 时**优先给这一级**，用户存成文件即可看彩色版 |
+| L0 原生色块 | 对话内联可视化组件可用（如 WorkBuddy 内联组件） | 第 4 节卡片式 `<mark style>` 真实色块：顶部「第 N 句」+ 原句行 + 译文行 + 按句精简图例 + 分隔线下骨架速览与参考译文，片段内不写中文标签，从句虚线边框 | 默认首选，无需用户显式要求；这是完整形态 |
+| L1 可复制 HTML / 文件预览 | 能保存并打开 `.md`/`.html`，或 Markdown 预览保留 inline style（如 DSH + dsh-markdown-render-plus、浏览器、笔记库用 HTML） | 第 3 节可复制 `<span style>`／`<mark style>` 源码：英文 + 对应译文双行，图例保留 hex | 聊天区不支持 HTML 时**优先给这一级**，用户存成文件即可看彩色版；DSH web 的前置条件与彩色示例见第 7 节 |
 | L2 语义标记近似 | 聊天区只认固定语义 token（如 DSH + dsh-chatgpt-style 的 `==/!!/++`） | token + 成分标签：`==S I==`／`!!V sent!!`／`++O her++`；图例照写精确 hex 并注明「近似色，以 hex 为准」 | **英中双语对应场景下不推荐**：token 仅三色，无法承载六色一一对应，易误导；应跳过 L2 直接走 L3 对齐表 |
 | L3 整句 + 纯文本成分对齐表 | 纯文本／Markdown，HTML 与语义 token 都被过滤（豆包、DeepSeek Harness 默认聊天区、判分协议） | ① 完整英文原句一行；② 完整参考译文一行；③ 英中同标签成分对齐表，按成分分行列出对应片段，如 `| S 主语 | I | 我 |`、`| V 谓语 | sent | 寄了 |`、`| O 宾语 | her / a letter | 给她 / 一封信 |`；从句写 `【从句·类型: ...】`，非谓语写 `【非谓语: ...】`；④ 同一图例（保留 hex） | 先读整句把握全貌，再用表格行代替「颜色」实现英中对应，信息零丢失、可被程序解析 |
 
-探测顺序：① 对话内联组件可用？→ L0；② 能输出文件且预览保留 inline style？→ L1；③ 宿主仅支持少数语义 token 且只需单语近似色？→ L2；④ 其余（**含所有英中双语对应需求**）→ L3 整句 + 成分对齐表。若用户愿意存文件，L1 优先于 L3，即使聊天区不能着色也不必退到纯文本。**盲测三字段判分协议固定走 L3**，不参与上述探测，也不得启用富文本，避免标记干扰判分；盲测按其三字段协议输出，不套用本表展示顺序。
+探测顺序：① 对话内联组件可用？→ L0；② 能输出文件且预览保留 inline style？→ L1；③ 宿主仅支持少数语义 token 且只需单语近似色？→ L2；④ 其余（**含所有英中双语对应需求**）→ L3 整句 + 成分对齐表。若用户愿意存文件，L1 优先于 L3，即使聊天区不能着色也不必退到纯文本。**DSH web 特则**：聊天区恒过滤 inline HTML，默认走 L3；若 `dsh-markdown-render-plus` 已启用，可在 L3 回答后顺带给一份「可保存为 `.md` 的 L1 彩色版」（样式见第 7 节），用户存成文件在右侧预览即可看到真实色块卡片。**盲测三字段判分协议固定走 L3**，不参与上述探测，也不得启用富文本，避免标记干扰判分；盲测按其三字段协议输出，不套用本表展示顺序。
 
 ## 6. 笔记库限制说明
 
 笔记库原生 `==高亮==` 的颜色由当前主题的 `--text-highlight-bg` 决定，**全库统一、无法逐成分指定 hex**。因此笔记库内采用「文字标签 + 高亮」区分：`==主语 S…==`、`==宾语 O…==`、`==同位语…==` 等；精确 hex 保留在本表，供 HTML 页面与 Skill 的富文本输出使用。若日后需要真正多色高亮，需第三方插件自定义，不在本方案范围内。英中双语对照时，用 L3 成分对齐表代替颜色对应。
+
+## 7. DSH web 彩色卡片前置条件与显示示例
+
+DSH web 的聊天区由内置 `MarkdownText` 渲染，会把 `<span style>`／`<mark style>` 当字面文本显示，因此**对话区固定走 L3**（先整句 → 对齐表 → 图例 → 骨架）。要看到真正的彩色卡片，需同时满足三项前置条件：
+
+1. 安装允许 inline CSS 的渲染插件 `dsh-markdown-render-plus`（npm `1.3.1`；安全策略允许 inline CSS，仅拦 `url()`／`@import`／`expression()`／`position:fixed`）：`dsh plugin --profile web add dsh-markdown-render-plus`。
+2. 触发 `cordis.patch.yml` 热重载（轻触补丁文件或重启 web 端），插件面板显示「Markdown 渲染增强 · 启用」。
+3. 把 L1 彩色版保存为 `.md` 文件，在 DSH web **右侧文件预览**打开。彩色只在右侧预览生效，聊天区不会因装了插件而变色。
+
+**L1 彩色显示示例**（以下在支持 inline style 的预览中直接呈现真实色块；英文与译文按同一成分同色，片段内不放成分标签，从句虚线边框，非谓语斜体，标点无色）：
+
+**第 1 句**（SVOO，英中语序重排）
+
+原句：<span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">I</span> <span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">sent</span> <span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">her</span> <span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">a letter</span>.
+
+译文（同成分同色）：<span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">我</span><span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">寄了</span><span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">一封信</span><span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">给她</span>。
+
+图例（两句共用）：■ S 主语 #FFF2B8｜■ V 谓语 #FFB0B0｜■ O 宾语（IO/DO）#BFE3FF
+
+**第 2 句**（同位语从句，浅灰底 + 虚线边框）
+
+原句：<span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">The evidence</span> <span style="background-color:#E8E8E8;color:#1a1a1a;padding:2px 3px;border-radius:4px;border:1px dashed #8c8c8c">that animals have emotions</span> <span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">is growing</span>.
+
+译文（同成分同色）：<span style="background-color:#E8E8E8;color:#1a1a1a;padding:2px 3px;border-radius:4px;border:1px dashed #8c8c8c">动物拥有情感的</span><span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">证据</span><span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">正在不断增加</span>。
+
+图例（两句共用）：■ S 主语 #FFF2B8｜■ V 谓语 #FFB0B0｜■ 同位语从句 #E8E8E8（虚线边框）
+
+**第 3 句**（非谓语，浅粉 + 斜体）
+
+原句：<span style="background-color:#FFD9E6;color:#1a1a1a;padding:2px 3px;border-radius:4px;font-style:italic">Having finished the report,</span> <span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">she</span> <span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">left</span> <span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">the office</span>.
+
+译文（同成分同色）：<span style="background-color:#FFD9E6;color:#1a1a1a;padding:2px 3px;border-radius:4px;font-style:italic">写完报告后，</span><span style="background-color:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px">她</span><span style="background-color:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px">离开了</span><span style="background-color:#BFE3FF;color:#1a1a1a;padding:2px 3px;border-radius:4px">办公室</span>。
+
+图例（两句共用）：■ 非谓语 #FFD9E6（斜体）｜■ S 主语 #FFF2B8｜■ V 谓语 #FFB0B0｜■ O 宾语 #BFE3FF
+
+> 用户未装渲染插件、或只在聊天区阅读时，按第 5 节 L3「先整句、后对齐表」输出；已装插件时可在 L3 回答后附「可保存为 `.md` 的 L1 彩色版」，存成文件在右侧预览即可看到上述彩色效果。
