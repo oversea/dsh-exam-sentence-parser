@@ -12,6 +12,8 @@
 dsh plugin --profile web add github:oversea/dsh-exam-sentence-parser
 ```
 
+**即插即用**：本插件已把 `dsh-markdown-render-plus` 声明为 npm 依赖，DSH 安装器会自动安装并将其纳入 profile bundle，**无需再手动安装渲染插件或触发热重载**。插件在加载 Skill 时会自动注入「宿主 L1 彩色预览已就绪」的能力声明，因此每次分析后默认顺带写入可保存的 L1 彩色版 `.md` 文件，无需在提示里额外说明。
+
 安装后首次运行会提示 **Agent skills awaiting approval**，执行审批后技能生效：
 
 ```sh
@@ -31,20 +33,15 @@ cd ~/.dsh/profiles/web && pnpm approve
 - 体系明示多解时并列输出各解，规则强制一解时按一解输出。
 - 着色按宿主能力默认输出，四级降级 L0 内联色块 → L1 HTML → L2 语义标记 → L3 纯文本；L3 先完整显示英文原句与参考译文，再给英中同标签成分对齐表与图例。
 
-## 看到彩色卡片的前置条件（DSH web）
+## 看到彩色卡片（DSH web · 即插即用）
 
 DSH web 的**聊天区**会把 `<span style>`／`<mark style>` 当字面文本显示，因此对话里固定走 **L3**：先完整显示英文原句与参考译文，再给英中同标签成分对齐表、共用图例与骨架速览。彩色卡片**不会**出现在聊天区。
 
-要在 DSH web 里看到真正的彩色卡片，需同时满足三项前置条件：
+彩色卡片在**右侧 Markdown 文件预览**呈现，三项条件已由本插件全部自动满足：
 
-1. 安装允许 inline CSS 的渲染插件 `dsh-markdown-render-plus`（npm `1.3.1`；安全策略允许 inline CSS，仅拦 `url()`／`@import`／`expression()`／`position:fixed`）：
-
-   ```sh
-   dsh plugin --profile web add dsh-markdown-render-plus
-   ```
-
-2. 触发 `cordis.patch.yml` 热重载（轻触补丁文件或重启 web 端），插件面板显示「**Markdown 渲染增强 · 启用**」。
-3. 让本技能输出（或另存）一份 **L1 彩色版 `.md` 文件**，在 DSH web **右侧文件预览**打开。插件已启用时，技能可在 L3 回答后顺带给出可保存的 L1 彩色版。
+1. 渲染插件 `dsh-markdown-render-plus`（允许 inline CSS，仅拦 `url()`／`@import`／`expression()`／`position:fixed`）已作为 npm 依赖随本插件自动安装并启用。
+2. 技能加载时自动注入宿主能力声明，分析后默认顺带写入 L1 彩色版 `.md` 文件（无需用户提示）。
+3. 用户只需在 DSH web **右侧文件预览**打开该 `.md` 即可看到真实色块卡片。
 
 ### 彩色显示示例（L1 · 右侧预览实测效果）
 
