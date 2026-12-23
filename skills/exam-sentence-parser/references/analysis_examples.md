@@ -6,7 +6,7 @@
 
 **原句**：`I sent her a letter.`
 
-**成分配色标注（英文 + 对应译文，默认输出，按宿主能力自动降级）**：
+**成分配色标注（默认输出，按宿主能力自动降级）**：
 
 <span style="background-color:#FFF2B8">I</span> <span style="background-color:#FFB0B0">sent</span> <span style="background-color:#BFE3FF">her</span> <span style="background-color:#BFE3FF">a letter</span>.
 
@@ -58,7 +58,7 @@
 
 ## 例 1c：L0 卡片式渲染形态（同位语从句 + 虚线边框）
 
-卡片标题：`成分配色标注（英文 + 对应译文 · 默认输出）`
+卡片顶部：`第 1 句`（仅序号，不输出「成分配色标注……」长标题）
 
 **原句**：<mark style="background:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px;">The evidence</mark> <mark style="background:#E8E8E8;color:#1a1a1a;padding:2px 3px;border-radius:4px;border:1px dashed #8c8c8c;">that animals have emotions</mark> <mark style="background:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px;">is growing</mark>.
 
