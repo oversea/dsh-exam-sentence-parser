@@ -1,6 +1,6 @@
 {
   "name": "dsh-exam-sentence-parser",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "考研长难句句法解析器：按结构化体系拆解 S/V/O/C/A、从句、非谓语与特殊结构，支持多解并列与着色。",
   "main": "lib/index.js",
   "type": "module",
