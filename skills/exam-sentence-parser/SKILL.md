@@ -2,8 +2,8 @@
 name: exam-sentence-parser
 display_name: 考研长难句句法解析器
 display_name_en: Exam Long Sentence Parser
-description: 按结构化句法体系拆解考研英语长难句，优先输出英文原句与参考译文的对应成分配色和骨架速览，详细判断依据与逐分句分析按需输出；支持多解并列与不支持配色时的降级对照。
-description_zh: 拆解考研英语长难句，优先给出英文与译文对应着色的成分标注和骨架速览，详细句法分析按需输出。
+description: 按结构化句法体系拆解英语考试长难句，优先输出英文原句与参考译文的对应成分配色和骨架速览，详细判断依据与逐分句分析按需输出；支持多解并列与不支持配色时的降级对照。
+description_zh: 拆解英语考试长难句，优先给出英文与译文对应着色的成分标注和骨架速览，详细句法分析按需输出。
 description_en: Break down English exam long sentences, leading with color-coded English and matching Chinese translation plus a skeleton summary; detailed analysis on demand.
 examples_zh:
 - "拆分这句长难句并给出配色标注：The evidence that animals have emotions is growing."
@@ -25,7 +25,7 @@ author: Yuan
 
 ## 触发场景
 
-- 用户要求拆分考研英语长难句、划分句子成分、标注 S/V/O/C/A。
+- 用户要求拆分英语考试长难句、划分句子成分、标注 S/V/O/C/A。
 - 用户要求判断某从句是定语从句、名词性从句、同位语从句还是状语从句。
 - 用户提到「是字检验」「座位法」「宾语后五步排除法」「名词化解码」「介词短语三看」等句法术语。
 - 用户要求按结构化句法体系解释句子。
