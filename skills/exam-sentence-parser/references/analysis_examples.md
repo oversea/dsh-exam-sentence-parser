@@ -12,7 +12,7 @@
 
 <span style="background-color:#FFF2B8">我</span><span style="background-color:#FFB0B0">寄了</span><span style="background-color:#BFE3FF">一封信</span><span style="background-color:#BFE3FF">给她</span>。
 
-**图例（两句共用）**：S 主语 #FFF2B8｜V 谓语 #FFB0B0｜O 宾语(含 IO/DO) #BFE3FF（英文 IO 在 DO 前，中文 DO 在 IO 前，按语义成分对应同色）
+**图例（两句共用，只列本句出现成分）**：■ S 主语 #FFF2B8｜■ V 谓语 #FFB0B0｜■ O 宾语(含 IO/DO) #BFE3FF（英文 IO 在 DO 前，中文 DO 在 IO 前，按语义成分对应同色；L0 卡片内不写 hex）
 
 **骨架速览**：SVOO
 
@@ -48,11 +48,27 @@
 | IO/O 间接宾语 | her | 给她 |
 | DO/O 直接宾语 | a letter | 一封信 |
 
-**图例（保留 hex，便于升回彩色）**：S 主语 #FFF2B8｜V 谓语 #FFB0B0｜O 宾语(含 IO/DO) #BFE3FF｜C 补语／定语 #C9F0C9｜A 状语 #E0C9FF｜非谓语 #FFD9E6(斜体)｜同位语 #E8E8E8｜从句=继承底色+虚线下划线
+**图例（两句共用，只列本句出现成分，保留 hex 便于升回彩色）**：■ S 主语 #FFF2B8｜■ V 谓语 #FFB0B0｜■ O 宾语(含 IO/DO) #BFE3FF
 
 **骨架速览**：SVOO
 
 > 要点：英文原句与参考译文先各自完整连续显示，不拆开；对齐表只在整句之后作为成分对照补充，绝不能跳过整句直接上表。此时默认四段中的「原句」与「参考译文（纯文本）」不再重复单列。
+
+---
+
+## 例 1c：L0 卡片式渲染形态（同位语从句 + 虚线边框）
+
+卡片标题：`成分配色标注（英文 + 对应译文 · 默认输出）`
+
+**原句**：<mark style="background:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px;">The evidence</mark> <mark style="background:#E8E8E8;color:#1a1a1a;padding:2px 3px;border-radius:4px;border:1px dashed #8c8c8c;">that animals have emotions</mark> <mark style="background:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px;">is growing</mark>.
+
+**译文（同成分同色）**：<mark style="background:#E8E8E8;color:#1a1a1a;padding:2px 3px;border-radius:4px;border:1px dashed #8c8c8c;">动物拥有情感的</mark><mark style="background:#FFF2B8;color:#1a1a1a;padding:2px 3px;border-radius:4px;">证据</mark><mark style="background:#FFB0B0;color:#1a1a1a;padding:2px 3px;border-radius:4px;">正在不断增加</mark>。
+
+**图例（两句共用）**：■ S 主语　■ V 谓语　■ 同位语从句（虚线）
+
+**骨架速览**：SV（主语内嵌同位语从句）
+
+**参考译文**：动物拥有情感的证据正在不断增加。
 
 ---
 
